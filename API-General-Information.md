@@ -2,8 +2,7 @@ Trivialis features a robust backend API. The API can be accessed with `HTTPS` re
 
 ## General information
 
-The API will only accept encrypted `HTTPS` requests. If the API receives a `HTTP` request, it will send a response with HTTP error code `403` (Forbidden).
-The response has the content type `application/json` (set in HTTP header) and is encoded in `UTF-8`.
+The API will only accept encrypted `HTTPS` requests. If the API receives an `HTTP` request, it will send an empty response with HTTP error code `403` (Forbidden).
 
 ### Authorization
 
