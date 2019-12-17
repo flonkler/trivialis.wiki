@@ -16,7 +16,7 @@ This attribute is only present, if an authorization error has occured. The numer
 
 ## `err`
 
-This attribute is only present, if an error has occured during an arbitrary action (e. g. creating a new field). The `err` attribute contains a description of the error, that can be displayed to the user.
+This attribute is only present, if an error has occured during an arbitrary action (e. g. creating a new field). Hence, it can be used to detect whether a request was successful or not. The `err` attribute contains a description of the error, that can be displayed to the user.
 
 **Type:** String
 
