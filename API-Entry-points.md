@@ -4,7 +4,18 @@ Since each script handles requests and responses differently, how you can commun
 
 ## `/backend/login.php`
 
-Can be used to receive a signed JWT when providing correct user credentials.
+### Request method: `POST`
+
+Can be used to receive a signed JWT when providing correct user credentials. If the authorization fails, the response will contain the `err` attribute.
+
+**Authorization required:** no
+
+**Parameters:**
+
+| Name | Description |
+| ---- | ----------- |
+| `username` | The username |
+| `password` | The password |
 
 **Response:**
 
@@ -30,4 +41,117 @@ $.post('/backend/login.php', {
   }
 });
 
+```
+
+## `/backend/fields.php`
+
+### Request method: `GET`
+
+Returns a list of fields.
+
+**Authorization required:** yes
+
+**Parameters:** _none_
+
+**Response:**
+
+``` js
+{
+  "fields": [
+    {
+      "id": "1",
+      "name": "title",
+      "content": "My Site"
+    },
+    ...
+  ]
+}
+```
+
+**Example:**
+
+``` js
+$.ajax({
+  headers: { 'Authorization': 'Bearer ' + jwt },
+  url: '/backend/fields.php',
+  method: 'GET'
+}).done(function(data) {
+  console.log(data);
+});
+```
+
+### Request method: `POST`
+
+Create a new, modify or delete an existing fields. The mode of operation is determined by the `method` parameter.
+
+**Authorization required:** yes
+
+**Parameters:**
+
+| Name | Description |
+| ---- | ----------- |
+| `method` | Can be either `"update"`, `"create"` or `"delete"`. |
+| `id` | A number that identifies a field. Required for the update and delete method. Ignored otherwise. |
+| `name` | The name of a field (must be unique). Required for the update and create method. Ignored otherwise |
+| `content` | The content of a field. Required for the create and update method. Ignored otherwise. |
+
+**Response:**
+
+``` js
+{}
+```
+
+**Example:**
+
+Create a new field.
+``` js
+$.ajax({
+  headers: { 'Authorization': 'Bearer ' + jwt },
+  url: '/backend/fields.php',
+  method: 'POST',
+  data: {
+    method: 'create',
+    name: 'navbar__title',
+    content: 'My awesome portfolio'
+  }
+}).done(function(data) {
+  if (data.err) console.log(data.err);
+  else console.log('created new field successfully');
+});
+```
+
+Update an existing field.
+``` js
+$.ajax({
+  headers: { 'Authorization': 'Bearer ' + jwt },
+  url: '/backend/fields.php',
+  method: 'POST',
+  data: {
+    method: 'update',
+    // doesn't matter whether id is a Number or a String
+    id: 2, 
+    name: 'navbar__title',
+    content: 'My super awesome portfolio'
+  }
+}).done(function(data) {
+  if (data.err) console.log(data.err);
+  else console.log('updated field successfully');
+});
+```
+
+Delete a field.
+``` js
+$.ajax({
+  headers: { 'Authorization': 'Bearer ' + jwt },
+  url: '/backend/fields.php',
+  method: 'POST',
+  data: {
+    method: 'delete',
+    // doesn't matter whether id is a Number or a String
+    id: 2
+  }
+}).done(function(data) {
+  if (data.err) console.log(data.err);
+  else console.log('deleted field successfully');
+});
 ```
