@@ -1,4 +1,4 @@
-The API will respond a JSON message. The content type of the HTTP response is set to `application/json` and the character encoding is set to `UTF-8`.
+The API will respond in the JSON format. The content type of the HTTP response is set to `application/json` and the character encoding is set to `UTF-8`.
 
 ## `unauth`
 
