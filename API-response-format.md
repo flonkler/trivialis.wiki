@@ -1,0 +1,1 @@
+The API will respond a JSON message.
