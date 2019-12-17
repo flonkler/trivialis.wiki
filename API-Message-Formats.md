@@ -2,7 +2,7 @@ The API will respond a JSON message. The content type of the HTTP response is se
 
 ## `unauth`
 
-The attribute is only present, if an authorization error has occured. The numeric value encodes what went wrong when verifying the JWT.
+This attribute is only present, if an authorization error has occured. The numeric value encodes what went wrong when verifying the JWT.
 
 **Type:** Number
 
@@ -10,6 +10,6 @@ The attribute is only present, if an authorization error has occured. The numeri
 
 | Value | Error | Description |
 | ----- | ----- | ---------- |
-| `1` | No JWT provided | The request didn't contain a `Authorization` header. |
-| `2` | Invalid JWT | The provided `Authorization` header was malformed (e. g. it didn't match `Bearer <token>`) |
-| `3` |  Expired JWT | a |
+| `1` | No JWT provided | The request doesn't contain a `Authorization` header. |
+| `2` | Invalid JWT | The provided `Authorization` header is malformed (e. g. it didn't match `Bearer <token>`) or has an invalid signature. |
+| `3` |  Expired JWT | The JWT is valid but the tokens expiration time has been exceeded. |
