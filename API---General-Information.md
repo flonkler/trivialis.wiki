@@ -1,4 +1,4 @@
-Trivialis features a robust backend API, which is used by the web frontend to manipulate data. 
+Trivialis features a robust backend API. The API can be accessed with `HTTPS` requests and is used by the web frontend to manipulate content.
 
 ## General information
 
