@@ -181,3 +181,42 @@ Upload files to the server, rename or delete existing files.
 ``` js
 {}
 ```
+
+**Example:**
+
+``` html
+<input type="file" id="file-input" />
+```
+
+``` js
+$('#file-input').on('change', function(e) {
+  var data = new FormData();
+  data.append('file', e.target.files[0]);
+  data.append('method', 'upload');
+  $.ajax({
+    headers: { 'Authorization': 'Bearer ' + jwt },
+    url: '/backend/assets.php',
+    method: 'POST',
+    data: data
+  }).done(function(data) {
+    if (data.err) console.log(data.err);
+    else console.log('upload successful');
+  });
+});
+```
+
+The payload of the sent HTTP request might look something like this:
+```
+-----------------------------91519130618910745321043973880
+Content-Disposition: form-data; name="file"; filename="foo.txt"
+Content-Type: text/plain
+
+Lorem ipsum
+dolor sit amet.
+
+-----------------------------91519130618910745321043973880
+Content-Disposition: form-data; name="method"
+
+upload
+-----------------------------91519130618910745321043973880--
+```
