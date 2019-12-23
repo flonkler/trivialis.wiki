@@ -1,6 +1,10 @@
 The backend consists of multiple PHP scripts that can be called individually. Each of these scripts has a specific function, for example user authorization or manipulating fields, etc.
 
-Since each script handles requests and responses differently, how you can communicate with these different API entry points respectively.
+Entry points:
+
+- [/backend/login.php](#backendloginphp)
+- [/backend/fields.php](#backendfieldsphp)
+- [/backend/assets.php](#backendassetsphp)
 
 ## `/backend/login.php`
 
