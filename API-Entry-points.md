@@ -155,3 +155,25 @@ $.ajax({
   else console.log('deleted field successfully');
 });
 ```
+
+## `/backend/assets.php`
+
+### Request method: `GET`
+
+### Request method: `POST`
+
+Upload files to the server, rename or delete existing files.
+
+**Authorization required:** yes
+
+**Parameters:**
+
+| Name | Description |
+| ---- | ----------- |
+| `method` | Can be either `"upload"`, `"rename"` or `"delete"`. |
+
+**Response:**
+
+``` js
+{}
+```
