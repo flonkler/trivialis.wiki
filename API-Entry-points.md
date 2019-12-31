@@ -124,6 +124,8 @@ $.ajax({
 });
 ```
 
+***
+
 Update an existing field.
 ``` js
 $.ajax({
@@ -142,6 +144,8 @@ $.ajax({
   else console.log('updated field successfully');
 });
 ```
+
+***
 
 Delete a field.
 ``` js
@@ -223,6 +227,24 @@ Content-Disposition: form-data; name="method"
 upload
 -----------------------------91519130618910745321043973880--
 ```
+
+***
+
+Delete a file.
+
+``` js
+$.ajax({
+  headers: { 'Authorization': 'Bearer ' + jwt },
+  url: '/backend/assets.php',
+  method: 'POST',
+  data: { method: 'delete', name: 'foo.txt' }
+}).done(function(data) {
+  if (data.err) console.log(data.err);
+  else console.log('deleted file successfully');
+});
+```
+
+***
 
 Rename a file.
 
