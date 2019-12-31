@@ -175,6 +175,8 @@ Upload files to the server, rename or delete existing files.
 | Name | Description |
 | ---- | ----------- |
 | `method` | Can be either `"upload"`, `"rename"` or `"delete"`. |
+| `name` | The name of the file to be deleted or renamed. |
+| `name_new` | Only required when renaming a file, `name` will be interpreted as the old filename. |
 
 **Response:**
 
@@ -183,6 +185,8 @@ Upload files to the server, rename or delete existing files.
 ```
 
 **Example:**
+
+Upload a file.
 
 ``` html
 <input type="file" id="file-input" />
@@ -204,7 +208,6 @@ $('#file-input').on('change', function(e) {
   });
 });
 ```
-
 The payload of the sent HTTP request might look something like this:
 ```
 -----------------------------91519130618910745321043973880
@@ -219,4 +222,18 @@ Content-Disposition: form-data; name="method"
 
 upload
 -----------------------------91519130618910745321043973880--
+```
+
+Rename a file.
+
+``` js
+$.ajax({
+  headers: { 'Authorization': 'Bearer ' + jwt },
+  url: '/backend/assets.php',
+  method: 'POST',
+  data: { method: 'rename', name: 'foo.txt', name_new: 'bar.txt' }
+}).done(function(data) {
+  if (data.err) console.log(data.err);
+  else console.log('renamed file successfully');
+});
 ```
