@@ -168,6 +168,26 @@ $.ajax({
 
 ### Request method: `GET`
 
+List all files in the assets directory.
+
+**Authorization required:** yes
+
+**Parameters:** _none_
+
+**Response:**
+
+``` js
+{
+  "files": [
+    {
+      "name": "foo.txt",
+      "size": 4096 // 4096 B = 4 KB
+    },
+    //...
+  ]
+}
+```
+
 ### Request method: `POST`
 
 Upload files to the server, rename or delete existing files.
