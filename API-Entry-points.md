@@ -191,7 +191,7 @@ List all files in the assets directory.
 
 ### Request method: `POST`
 
-Upload files to the server, rename or delete existing files.
+Upload files to the server, rename or delete existing files. Renaming can also be used to move files (e. g. renaming `foo.txt` to `../bar.txt` will rename the file and move it to it's parent directory.
 
 **Authorization required:** yes
 
