@@ -169,7 +169,7 @@ $.ajax({
 
 ### Request method: `GET`
 
-List all files and directories inside a specified directory. The directory must be or must be contained by the assets directory in order to prevent file access in arbitrary locations.
+List all files and directories inside a specified directory. The directory must be the assets directory itself or must be contained by the assets directory in order to prevent file access in arbitrary locations.
 
 **Authorization required:** yes
 
