@@ -169,21 +169,25 @@ $.ajax({
 
 ### Request method: `GET`
 
-List all files in the assets directory.
+List all files and directories inside a specified directory. The directory must be or must be contained by the assets directory in order to prevent file access in arbitrary locations.
 
 **Authorization required:** yes
 
-**Parameters:** _none_
+**Parameters:**
+
+| Name | Description |
+| ---- | ----------- |
+| `path` | A relative or absolute path. If absent, empty (`""`) or `"/"` the current directory will be the assets directory |
 
 **Response:**
 
 ``` js
 {
-  "files": [
-    {
-      "name": "foo.txt",
-      "size": 4096 // 4096 B = 4 KB
-    },
+  // the current working directory relative to the assets directory
+  "cwd": "test",
+  "contents": [
+    { "name": "foo.txt", "type": "file" },
+    { "name": "src", "type": "dir" },
     //...
   ]
 }
@@ -191,7 +195,7 @@ List all files in the assets directory.
 
 ### Request method: `POST`
 
-Upload files to the server, rename or delete existing files. Renaming can also be used to move files (e. g. renaming `foo.txt` to `../bar.txt` will rename the file and move it to it's parent directory.
+Upload files to the server, rename or delete existing files. Renaming can also be used to move files (e. g. renaming `foo.txt` to `../bar.txt` will rename the file and move it to it's parent directory).
 
 **Authorization required:** yes
 
