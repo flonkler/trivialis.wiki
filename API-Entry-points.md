@@ -5,6 +5,7 @@ Entry points:
 - [/backend/login.php](#backendloginphp)
 - [/backend/fields.php](#backendfieldsphp)
 - [/backend/assets.php](#backendassetsphp)
+- [/backend/pages.php](#backendpagesphp)
 
 ## `/backend/login.php`
 
@@ -279,3 +280,42 @@ $.ajax({
   else console.log('renamed file successfully');
 });
 ```
+
+## `/backend/pages.php`
+
+### Request method: `GET`
+
+List all pages.
+
+**Authorization required:** yes
+
+**Parameters:** _none_
+
+**Response:**
+
+``` js
+{
+  "pages": [
+    { "id": "21", "name": "navigation-bar", "route": null, "layout": null, "content": "..." },
+    { "id": "22", "name": "homepage", "route": "/", "layout": "26", "content": "..."},
+    //...
+  ]
+}
+```
+
+### Request method: `POST`
+
+Modify or delete existing pages, create new pages.
+
+**Authorization required:** yes
+
+**Parameters:**
+
+| Name | Description |
+| ---- | ----------- |
+| `method` | Can be either `"create"`, `"update"` or `"delete"`. |
+| `id` | Unique integer that identifies the page. Obligatory parameter for the update and delete method. |
+| `name` | Unique name of the page. Obligatory parameter for the create method. |
+| `content` | HTML / TWIG code of the page. If this parameter is absent the content value will be set to `null` when updating a page. |
+| `route` | Unique string that specifies the URL of the page. Can be `null`. If this parameter is absent, the route value will be set to `null` (this means that the page cannot be accessed directly) when updating or creating a page. |
+| `layout` | Integer that references another page. The value can be `null` but musn't be the same as `id`. If this parameter is absent, the layout value will be set to `null` when updating or creating a page. |
